@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football+ by Sports Hub Official</title>
+    
+    <!-- Dynamic Spinning Soccer Ball Favicon (SVG Data URI) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cstyle%3E@keyframes spin{100%{transform:rotate(360deg);}}.ball{transform-origin:50px 50px;animation:spin 3s linear infinite;}%3C/style%3E%3Cg class='ball'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23ffffff' stroke='%2310b981' stroke-width='6'/%3E%3Cpolygon points='50,24 72,40 64,66 36,66 28,40' fill='%230f172a'/%3E%3Cline x1='50' y1='24' x2='50' y2='4' stroke='%230f172a' stroke-width='5'/%3E%3Cline x1='72' y1='40' x2='92' y2='33' stroke='%230f172a' stroke-width='5'/%3E%3Cline x1='64' y1='66' x2='78' y2='86' stroke='%230f172a' stroke-width='5'/%3E%3Cline x1='36' y1='66' x2='22' y2='86' stroke='%230f172a' stroke-width='5'/%3E%3Cline x1='28' y1='40' x2='8' y2='33' stroke='%230f172a' stroke-width='5'/%3E%3C/g%3E%3C/svg%3E">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Video.js CSS -->
+    <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #090d16;
+            color: #f8fafc;
+        }
+
+        /* Continuous Spinning Animation for Logo */
+        @keyframes spin-slow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .animate-spin-ball {
+            animation: spin-slow 4s linear infinite;
+        }
+
+        /* Custom Video.js Styling to match Sports Hub theme */
+        .video-js .vjs-big-play-button {
+            background-color: rgba(16, 185, 129, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            margin-left: -35px;
+            margin-top: -35px;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .video-js:hover .vjs-big-play-button {
+            background-color: #059669;
+            transform: scale(1.08);
+        }
+
+        .vjs-theme-sports .vjs-play-progress,
+        .vjs-theme-sports .vjs-volume-level {
+            background-color: #10b981;
+        }
+
+        /* Custom Scrollbar for Channel List */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-slate-900/90 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Brand Logo with Continuously Spinning Soccer Ball -->
+            <div class="flex items-center space-x-3.5">
+                <div class="relative flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/30 shadow-lg shadow-emerald-500/10">
+                    <!-- Spinning Soccer Ball SVG -->
+                    <svg class="w-9 h-9 animate-spin-ball" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#10b981" stroke-width="5"/>
+                        <!-- Center Pentagon -->
+                        <polygon points="50,24 72,40 64,66 36,66 28,40" fill="#0f172a"/>
+                        <!-- Connecting Lines -->
+                        <line x1="50" y1="24" x2="50" y2="4" stroke="#0f172a" stroke-width="5"/>
+                        <line x1="72" y1="40" x2="92" y2="33" stroke="#0f172a" stroke-width="5"/>
+                        <line x1="64" y1="66" x2="78" y2="86" stroke="#0f172a" stroke-width="5"/>
+                        <line x1="36" y1="66" x2="22" y2="86" stroke="#0f172a" stroke-width="5"/>
+                        <line x1="28" y1="40" x2="8" y2="33" stroke="#0f172a" stroke-width="5"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                            Football<span class="text-emerald-400">+</span>
+                        </h1>
+                        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                            LIVE
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400 font-medium">by Sports Hub Official</p>
+                </div>
+            </div>
+
+            <!-- Right Header Info -->
+            <div class="hidden md:flex items-center space-x-2 text-xs text-slate-400 bg-slate-800/60 px-3.5 py-2 rounded-full border border-slate-700/60">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>English Commentary &amp; Broadcasts</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- Left Column: Video.js & iFrame Player Container (8 cols on desktop) -->
+            <div class="lg:col-span-8 flex flex-col space-y-4">
+                
+                <!-- Player Wrapper -->
+                <div class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden border border-slate-800 shadow-2xl shadow-black/60">
+                    <!-- Video.js Container -->
+                    <div id="videojs-wrapper" class="w-full h-full">
+                        <video
+                            id="sports-player"
+                            class="video-js vjs-theme-sports vjs-big-play-centered w-full h-full"
+                            controls
+                            preload="auto"
+                            playsinline
+                        >
+                            <p class="vjs-no-js">
+                                To view this video please enable JavaScript, and consider upgrading to a web browser that supports HTML5 video.
+                            </p>
+                        </video>
+                    </div>
+
+                    <!-- iFrame Container (Hidden by default, shown when iFrame channel selected) -->
+                    <iframe 
+                        id="iframe-player" 
+                        src="about:blank" 
+                        class="hidden w-full h-full border-0 bg-slate-950" 
+                        allowfullscreen 
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                    ></iframe>
+                </div>
+
+                <!-- Now Playing Info Bar -->
+                <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center space-x-3">
+                        <span class="relative flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                        </span>
+                        <div>
+                            <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Now Watching</p>
+                            <h2 id="current-channel-name" class="text-lg font-bold text-white">Select a Channel</h2>
+                        </div>
+                    </div>
+
+                    <!-- Stream Status Badge -->
+                    <div class="flex items-center space-x-2">
+                        <span id="player-type-badge" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-xs font-bold text-emerald-400 border border-emerald-500/30">
+                            HLS PLAYER
+                        </span>
+                        <span id="current-channel-region" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs font-medium text-slate-300 border border-slate-700">
+                            Ready
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Channel List (4 cols on desktop) -->
+            <div class="lg:col-span-4 flex flex-col">
+                <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 flex flex-col h-full max-h-[650px]">
+                    <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
+                        <h3 class="font-bold text-white flex items-center gap-2">
+                            <span>📺</span> Channels
+                        </h3>
+                        <span id="channel-count" class="text-xs font-semibold bg-slate-800 text-slate-400 px-2.5 py-1 rounded-full">
+                            0 Channels
+                        </span>
+                    </div>
+
+                    <!-- Category Tabs (Susun channel supaya tak nampak serabut) -->
+                    <div class="grid grid-cols-3 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800/80 mb-3">
+                        <button onclick="setCategory('all')" id="tab-all" class="py-1.5 text-xs font-semibold rounded-lg bg-emerald-500 text-slate-950 transition cursor-pointer">
+                            All
+                        </button>
+                        <button onclick="setCategory('hls')" id="tab-hls" class="py-1.5 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition cursor-pointer">
+                            HLS (10)
+                        </button>
+                        <button onclick="setCategory('iframe')" id="tab-iframe" class="py-1.5 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition cursor-pointer">
+                            iFrame (9)
+                        </button>
+                    </div>
+
+                    <!-- Search Filter -->
+                    <div class="mb-3">
+                        <input 
+                            type="text" 
+                            id="channel-search" 
+                            onkeyup="filterChannels()"
+                            placeholder="Search channel..." 
+                            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition"
+                        >
+                    </div>
+
+                    <!-- Channel Buttons List -->
+                    <div id="channel-list" class="flex-grow overflow-y-auto space-y-2 pr-1">
+                        <!-- Channels will be injected here via JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 bg-slate-950 py-5 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p>&copy; 2026 <span class="text-slate-300 font-semibold">Football+ by Sports Hub Official</span>. All rights reserved.</p>
+            <p>Powered by Video.js HLS Engine</p>
+        </div>
+    </footer>
+
+    <!-- Video.js Script (Includes VHS for HLS .m3u8 support) -->
+    <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
+
+    <script>
+        // ==========================================
+        // 1. SENARAI CHANNEL (EDIT URL DI SINI)
+        // ==========================================
+        // type: 'hls' untuk Video.js (.m3u8) - 10 slot Big Buck Bunny
+        // type: 'iframe' untuk Embed Web - 9 slot example.com
+        const channels = [
+            // --- BAHAGIAN VIDEO.JS (10 HLS / M3U8 SLOTS) ---
+            {
+                name: "beIN SPORTS 1 Australia",
+                region: "SD",
+                type: "hls",
+                url: "https://ameditv.ai.studio/api/proxy?url=http://27.124.71.27/beIN_Sports_1/index.m3u8"
+            },
+            {
+                name: "beIN SPORTS 2 Australia",
+                region: "SD",
+                type: "hls",
+                url: "https://ameditv.ai.studio/api/proxy?url=http://27.124.71.27/beIN_Sports_2/index.m3u8"
+            },
+            {
+                name: "beIN SPORTS 3 Australia",
+                region: "SD",
+                type: "hls",
+                url: "https://ameditv.ai.studio/api/proxy?url=http://27.124.71.27/beIN_Sports_3/index.m3u8"
+            },
+            {
+                name: "Sky Sports Premier League UK",
+                region: "FHD",
+                type: "hls",
+                url: "https://ameditv.ai.studio/api/proxy?url=http://stream.bottledesk.net/p/AAxBRQEBc2c/index.m3u8"
+            },
+            {
+                name: "BBC One UK",
+                region: "HD",
+                type: "hls",
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://r.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_one/live.livx/playlist.m3u8"
+            },
+                name: "TNT Sports 1 UK",
+                region: "HD",
+                type: "hls",
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://tvsen5.aynaott.com/asdfadsf/index.m3u8"
+            },
+            {
+                name: "SPOTV Prime Korea",
+                region: "HD",
+                type: "hls",
+                url: "https://ameditv.ai.studio/api/proxy?url=http://124.222.153.240/kakaotv/get_channel.php?channel=spotv_prime1"
+            },
+            {
+                name: "ESPN Brazil",
+                region: "FHD",
+                type: "hls",
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://cdn-rj.satlabscloud.com.br/ESPN_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx"
+            },
+            {
+                name: "ESPN4 Brazil",
+                region: "FHD",
+                type: "hls",
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://cdn-sp1.satlabscloud.com.br/ESPN4_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx"
+            },
+            {
+                name: "beIN SPORTS MAX 4 France",
+                region: "HD",
+                type: "hls",
+                url: "https://ameditv.ai.studio/api/proxy?url=http://tv.streambox.fr/live/testlivestream/testlivestream/18.m3u8"
+            },
+
+// --- BAHAGIAN IFRAME (9 CHANNEL / SERVER) ---
+            {
+                name: "TNT Sports 1",
+                region: "Server 1",
+                type: "iframe",
+                url: "https://allrounder3-0.pages.dev/cricket/tnt"
+            },
+            {
+                name: "TNT Sports 1",
+                region: "Server 2",
+                type: "iframe",
+                url: "https://ollinone.pages.dev/tnt1"
+            },
+            {
+                name: "TNT Sports 1",
+                region: "Server 3",
+                type: "iframe",
+                url: "https://brswerplayer.pages.dev/eeraplayer?id=TNT"
+            },
+            {
+                name: "TNT Sports 2",
+                region: "Server 1",
+                type: "iframe",
+                url: "https://brswerplayer.pages.dev/eeraplayer?id=TNT2"
+            },
+            {
+                name: "TNT Sports 3",
+                region: "Server 1",
+                type: "iframe",
+                url: "https://ollinone.pages.dev/tnt3"
+            },
+            {
+                name: "TNT Sports 3",
+                region: "Server 2",
+                type: "iframe",
+                url: "https://brswerplayer.pages.dev/eeraplayer?id=TNT3"
+            },
+            {
+                name: "TNT Sports 4",
+                region: "Server 1",
+                type: "iframe",
+                url: "https://ollinone.pages.dev/tnt4"
+            },
+            {
+                name: "TNT Sports 4",
+                region: "Server 2",
+                type: "iframe",
+                url: "https://brswerplayer.pages.dev/eeraplayer?id=TNT4"
+            },
+            {
+                name: "Arena Sport 7",
+                region: "Server 1",
+                type: "iframe",
+                url: "https://bdixtv24.com/tv2.php?id=https://webtvstream.bhtelecom.ba/hls10/arena7.mpd?n=browsernull-cdn.sam.net?%7CdrmScheme=clearkey&drmLicense=c18b6aa739be4c0b774605fcfb5d6b68:e41c3a6f7532b2e3a828d9580124c89d"
+            }
+        ];
+
+        // ==========================================
+        // 2. INISIALISASI VIDEO.JS PLAYER
+        // ==========================================
+        const player = videojs('sports-player', {
+            fluid: true,
+            responsive: true,
+            liveui: true,
+            html5: {
+                vhs: {
+                    overrideNative: true
+                },
+                nativeAudioTracks: false,
+                nativeVideoTracks: false
+            }
+        });
+
+        let activeIndex = 0;
+        let currentCategory = 'all';
+
+        // ==========================================
+        // 3. FUNGSI RENDER & KAWALAN CHANNEL
+        // ==========================================
+        function setCategory(category) {
+            currentCategory = category;
+
+            // Kemaskini gaya butang tab aktif
+            const tabs = ['all', 'hls', 'iframe'];
+            tabs.forEach(tab => {
+                const el = document.getElementById(`tab-${tab}`);
+                if (tab === category) {
+                    el.className = "py-1.5 text-xs font-semibold rounded-lg bg-emerald-500 text-slate-950 transition cursor-pointer";
+                } else {
+                    el.className = "py-1.5 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition cursor-pointer";
+                }
+            });
+
+            renderChannels(document.getElementById('channel-search').value);
+        }
+
+        function renderChannels(filterText = '') {
+            const listContainer = document.getElementById('channel-list');
+            const countBadge = document.getElementById('channel-count');
+            listContainer.innerHTML = '';
+
+            const filtered = channels.filter(ch => {
+                const matchesCategory = currentCategory === 'all' || ch.type === currentCategory;
+                const matchesSearch = ch.name.toLowerCase().includes(filterText.toLowerCase()) ||
+                                      ch.region.toLowerCase().includes(filterText.toLowerCase());
+                return matchesCategory && matchesSearch;
+            });
+
+            countBadge.textContent = `${filtered.length} Channels`;
+
+            filtered.forEach((channel) => {
+                const originalIndex = channels.indexOf(channel);
+                const isActive = originalIndex === activeIndex;
+                const isIframe = channel.type === 'iframe';
+
+                const btn = document.createElement('button');
+                btn.onclick = () => selectChannel(originalIndex);
+                btn.className = `w-full text-left p-3 rounded-xl border transition-all flex items-center justify-between group cursor-pointer ${
+                    isActive 
+                    ? 'bg-emerald-500/15 border-emerald-500/50 text-white shadow-sm' 
+                    : 'bg-slate-950/60 border-slate-800/80 text-slate-300 hover:bg-slate-800/80 hover:border-slate-700'
+                }`;
+
+                const typeBadge = isIframe
+                    ? `<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">iFrame</span>`
+                    : `<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">HLS</span>`;
+
+                btn.innerHTML = `
+                    <div class="flex items-center space-x-3 overflow-hidden">
+                        <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                            isActive 
+                            ? 'bg-emerald-500 text-slate-950 font-bold' 
+                            : 'bg-slate-800 text-slate-400 group-hover:text-white'
+                        }">
+                            ${isActive ? '▶' : (isIframe ? '🌐' : '📺')}
+                        </div>
+                        <div class="truncate">
+                            <div class="flex items-center gap-1.5">
+                                <p class="font-semibold text-sm truncate ${isActive ? 'text-emerald-400' : 'text-slate-200'}">
+                                    ${channel.name}
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-2 mt-0.5">
+                                ${typeBadge}
+                                <p class="text-[11px] text-slate-500 truncate">${channel.region}</p>
+                            </div>
+                        </div>
+                    </div>
+                    ${isActive ? '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 shrink-0 ml-2">Live</span>' : ''}
+                `;
+
+                listContainer.appendChild(btn);
+            });
+        }
+
+        function switchPlayerMode(mode, url) {
+            const vjsWrapper = document.getElementById('videojs-wrapper');
+            const iframeEl = document.getElementById('iframe-player');
+            const typeBadge = document.getElementById('player-type-badge');
+
+            if (mode === 'iframe') {
+                // Hentikan Video.js supaya bunyi tidak bertindih
+                player.pause();
+                vjsWrapper.classList.add('hidden');
+                
+                // Papar iFrame
+                iframeEl.classList.remove('hidden');
+                iframeEl.src = url;
+
+                typeBadge.textContent = "IFRAME EMBED";
+                typeBadge.className = "px-2.5 py-1.5 rounded-lg bg-sky-500/15 text-xs font-bold text-sky-400 border border-sky-500/30";
+            } else {
+                // Kosongkan iFrame supaya berhenti sepenuhnya
+                iframeEl.src = 'about:blank';
+                iframeEl.classList.add('hidden');
+
+                // Papar Video.js
+                vjsWrapper.classList.remove('hidden');
+                const streamType = url.includes('.mp4') ? 'video/mp4' : 'application/x-mpegURL';
+                player.src({ src: url, type: streamType });
+                player.play().catch(() => {});
+
+                typeBadge.textContent = "HLS PLAYER";
+                typeBadge.className = "px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-xs font-bold text-emerald-400 border border-emerald-500/30";
+            }
+        }
+
+        function selectChannel(index) {
+            if (!channels[index]) return;
+            activeIndex = index;
+            const channel = channels[index];
+
+            // Kemaskini UI info
+            document.getElementById('current-channel-name').textContent = channel.name;
+            document.getElementById('current-channel-region').textContent = channel.region;
+
+            // Tukar antara Video.js atau iFrame secara automatik
+            switchPlayerMode(channel.type, channel.url);
+
+            // Render semula senarai untuk kemaskini status aktif
+            renderChannels(document.getElementById('channel-search').value);
+        }
+
+        function filterChannels() {
+            const query = document.getElementById('channel-search').value;
+            renderChannels(query);
+        }
+
+        // Mulakan halaman dengan senarai channel dan pilih channel pertama
+        window.addEventListener('DOMContentLoaded', () => {
+            renderChannels();
+            if (channels.length > 0) {
+                selectChannel(0);
+            }
+        });
+    </script>
+</body>
+</html>
