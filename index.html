@@ -145,6 +145,7 @@
                         id="iframe-player" 
                         src="about:blank" 
                         class="hidden w-full h-full border-0 bg-slate-950" 
+                        sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"
                         allowfullscreen 
                         allow="autoplay; encrypted-media; picture-in-picture"
                     ></iframe>
@@ -187,7 +188,7 @@
                         </span>
                     </div>
 
-                    <!-- Category Tabs (Susun channel supaya tak nampak serabut) -->
+                    <!-- Category Tabs -->
                     <div class="grid grid-cols-3 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800/80 mb-3">
                         <button onclick="setCategory('all')" id="tab-all" class="py-1.5 text-xs font-semibold rounded-lg bg-emerald-500 text-slate-950 transition cursor-pointer">
                             All
@@ -233,11 +234,6 @@
     <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
 
     <script>
-        // ==========================================
-        // 1. SENARAI CHANNEL (EDIT URL DI SINI)
-        // ==========================================
-        // type: 'hls' untuk Video.js (.m3u8) - 10 slot Big Buck Bunny
-        // type: 'iframe' untuk Embed Web - 9 slot example.com
         const channels = [
             // --- BAHAGIAN VIDEO.JS (10 HLS / M3U8 SLOTS) ---
             {
@@ -270,6 +266,7 @@
                 type: "hls",
                 url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://r.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_one/live.livx/playlist.m3u8"
             },
+            {
                 name: "TNT Sports 1 UK",
                 region: "HD",
                 type: "hls",
@@ -300,7 +297,7 @@
                 url: "https://ameditv.ai.studio/api/proxy?url=http://tv.streambox.fr/live/testlivestream/testlivestream/18.m3u8"
             },
 
-// --- BAHAGIAN IFRAME (9 CHANNEL / SERVER) ---
+            // --- BAHAGIAN IFRAME (9 CHANNEL / SERVER) ---
             {
                 name: "TNT Sports 1",
                 region: "Server 1",
@@ -357,9 +354,6 @@
             }
         ];
 
-        // ==========================================
-        // 2. INISIALISASI VIDEO.JS PLAYER
-        // ==========================================
         const player = videojs('sports-player', {
             fluid: true,
             responsive: true,
@@ -376,13 +370,9 @@
         let activeIndex = 0;
         let currentCategory = 'all';
 
-        // ==========================================
-        // 3. FUNGSI RENDER & KAWALAN CHANNEL
-        // ==========================================
         function setCategory(category) {
             currentCategory = category;
 
-            // Kemaskini gaya butang tab aktif
             const tabs = ['all', 'hls', 'iframe'];
             tabs.forEach(tab => {
                 const el = document.getElementById(`tab-${tab}`);
@@ -461,22 +451,18 @@
             const typeBadge = document.getElementById('player-type-badge');
 
             if (mode === 'iframe') {
-                // Hentikan Video.js supaya bunyi tidak bertindih
                 player.pause();
                 vjsWrapper.classList.add('hidden');
                 
-                // Papar iFrame
                 iframeEl.classList.remove('hidden');
                 iframeEl.src = url;
 
                 typeBadge.textContent = "IFRAME EMBED";
                 typeBadge.className = "px-2.5 py-1.5 rounded-lg bg-sky-500/15 text-xs font-bold text-sky-400 border border-sky-500/30";
             } else {
-                // Kosongkan iFrame supaya berhenti sepenuhnya
                 iframeEl.src = 'about:blank';
                 iframeEl.classList.add('hidden');
 
-                // Papar Video.js
                 vjsWrapper.classList.remove('hidden');
                 const streamType = url.includes('.mp4') ? 'video/mp4' : 'application/x-mpegURL';
                 player.src({ src: url, type: streamType });
@@ -492,14 +478,10 @@
             activeIndex = index;
             const channel = channels[index];
 
-            // Kemaskini UI info
             document.getElementById('current-channel-name').textContent = channel.name;
             document.getElementById('current-channel-region').textContent = channel.region;
 
-            // Tukar antara Video.js atau iFrame secara automatik
             switchPlayerMode(channel.type, channel.url);
-
-            // Render semula senarai untuk kemaskini status aktif
             renderChannels(document.getElementById('channel-search').value);
         }
 
@@ -508,7 +490,6 @@
             renderChannels(query);
         }
 
-        // Mulakan halaman dengan senarai channel dan pilih channel pertama
         window.addEventListener('DOMContentLoaded', () => {
             renderChannels();
             if (channels.length > 0) {
@@ -518,3 +499,4 @@
     </script>
 </body>
 </html>
+```[cite: 1]
